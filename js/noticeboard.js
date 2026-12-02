@@ -25,7 +25,9 @@
     "missing": "Por favor, escribe tu nombre, dónde estás y un mensaje.",
     "posting": "Publicando...",
     "thanks": "¡Gracias, tu mensaje ya está publicado! Todo el mundo lo verá en un par de minutos.",
-    "failed": "Algo ha fallado. Por favor, inténtalo de nuevo en un momento."
+    "failed": "Algo ha fallado. Por favor, inténtalo de nuevo en un momento.",
+    "nlEmail": "Para recibir el boletín, escribe un correo electrónico válido.",
+    "nlThanks": "Para terminar de apuntarte al boletín, usa la pestaña de Mailchimp que se ha abierto y luego revisa tu correo."
   };
 
   // Use the site's translator if it has one (EN | local switch), else show as written.
@@ -133,24 +135,36 @@
       const topic = form.nbTopic.value;
       const message = form.nbMessage.value.trim();
       const email = form.nbEmail.value.trim();
+      const wants = !!(form.nbNewsletter && form.nbNewsletter.checked);
       if (!name || !country || message.length < 3) {
         status.className = 'nb-status err';
         status.textContent = T(TXT.missing);
+        return;
+      }
+      if (wants && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+        status.className = 'nb-status err';
+        status.textContent = T(TXT.nlEmail);
         return;
       }
       const btn = form.querySelector('button[type=submit]');
       btn.disabled = true;
       status.className = 'nb-status';
       status.textContent = T(TXT.posting);
+      // Open Mailchimp first, while still inside the submit, so the new tab isn't blocked
+      const NL = window.OCNewsletter;
+      const subP = (wants && NL && NL.configured)
+        ? NL.subscribe(email, { FNAME: name.split(' ')[0], MMERGE7: country, MMERGE10: NL.site + ' notice board' })
+        : Promise.resolve(null);
       try {
-        await send({ name, country, topic, message, email, newsletter: 'no', page: '', pageTitle: '' });
+        await send({ name, country, topic, message, email, newsletter: wants ? 'yes' : 'no', page: '', pageTitle: '' });
+        const sub = await subP;
         posts.unshift({ name, country, topic, message, date: '', _fresh: true });
         current = 'All';
         renderFilters();
         render();
         form.reset();
         status.className = 'nb-status ok';
-        status.textContent = T(TXT.thanks);
+        status.textContent = T(TXT.thanks) + (sub && sub.ok ? ' ' + T(TXT.nlThanks) : '');
         list.scrollIntoView({ behavior: 'smooth', block: 'start' });
         if (window.gtag) gtag('event', 'noticeboard_post', { topic });
       } catch (err) {

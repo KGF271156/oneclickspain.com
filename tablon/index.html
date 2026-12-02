@@ -78,6 +78,10 @@
             <label for="nbEmail">Tu correo electrónico <span class="hint">(opcional, nunca se muestra en el tablón)</span></label>
             <input type="email" id="nbEmail" name="nbEmail" maxlength="120" autocomplete="email">
           </div>
+          <label class="nb-check" id="nb-newsletter-row" style="display:none;">
+            <input type="checkbox" id="nbNewsletter" name="nbNewsletter">
+            <span>Sí, quiero recibir el boletín gratuito de OneClick Spain. <span class="hint">Puedes darte de baja cuando quieras.</span></span>
+          </label>
           <div class="nb-hp" aria-hidden="true"><input type="text" name="website" tabindex="-1" autocomplete="off"></div>
           <button type="submit" class="btn btn--primary">Publicar en el tablón</button>
           <p id="nb-status" class="nb-status" role="status" aria-live="polite"></p>
@@ -111,6 +115,7 @@
   <div class="section__body nb-privacy">
     <p><strong>Qué se publica.</strong> Los mensajes del tablón aparecen públicamente en esta web poco después de enviarlos, junto con el nombre y la ubicación que nos indiques. Si nos das tu correo electrónico, nos llega de forma privada y nunca se publica; solo lo usamos para responderte sobre tu mensaje si hace falta.</p>
     <p><strong>Moderación.</strong> Recibimos un aviso de cada mensaje y retiramos lo que sea spam, ofensivo, ilegal o incumpla las normas de la casa. Si quieres que retiremos un mensaje tuyo, escríbenos a <a href="mailto:info@oneclickireland.com">info@oneclickireland.com</a>.</p>
+    <p><strong>Boletín.</strong> Si te apuntas a nuestro boletín, o marcas la casilla del boletín en el tablón, tu correo electrónico (y tu nombre y ubicación, si los das) se envía a Mailchimp, que te escribirá para que lo confirmes antes de añadirte. Solo enviamos el boletín a quien lo ha confirmado. Cada boletín incluye un enlace para darte de baja y puedes retirar tu consentimiento en cualquier momento.</p>
     <p><strong>Quién trata tus datos.</strong> Usamos Make.com para procesar los mensajes y publicarlos en la web, y GitHub / GitHub Pages para alojar la web, incluidos los mensajes publicados. OneClick Spain forma parte de la red OneClick, gestionada por OneClick Ireland.</p>
   </div>
 </section>
@@ -155,6 +160,7 @@
 </footer>
 
 <script src="/js/main.js"></script>
+<script src="/js/newsletter.js"></script>
 <script src="/js/noticeboard.js"></script>
 <script>document.getElementById('year').textContent = new Date().getFullYear();</script>
 </body>
