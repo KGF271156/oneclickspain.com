@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tablón de anuncios · OneClickSpain</title>
+<meta name="description" content="El Tablón de anuncios de OneClick Spain: preguntas, noticias, eventos y saludos de los españoles por el mundo. Encuentra una asociación, un evento, a tu familia o a gente de tu tierra.">
+<link rel="stylesheet" href="/css/style.css">
+  <!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-KJSCXZQX"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="site-header__inner">
+    <a class="brand" href="/index.html"><span class="mark">One</span>ClickSpain</a>
+    <button class="nav-toggle" aria-expanded="false" aria-label="Toggle navigation">☰ Menu</button>
+    <nav class="main-nav" aria-label="Primary">
+      <a href="/regions/index.html">Regions</a>
+      <a href="/culture/index.html">Culture</a>
+      <a href="/live/index.html">Live</a>
+      <a href="/news/index.html">News</a>
+      <a href="/food-drink/index.html">Food & Drink</a>
+      <a href="/retail/index.html">Retail</a>
+      <a href="/visit/index.html">Visit Spain</a>
+      <a href="/events/index.html">Events</a>
+      <a href="/sport/index.html">Sport</a>
+      <a href="/communities/index.html">Communities</a>
+      <a href="/tablon/index.html" aria-current="page">Tablón</a>
+    </nav>
+  </div>
+</header>
+
+
+<div class="breadcrumb"><a href="/index.html">Home</a> / <a href="/communities/index.html">Communities</a> / Tablón de anuncios</div>
+
+<section class="section section--tight">
+  <div class="section__head">
+    <span class="eyebrow">ESPAÑA EN EL MUNDO</span>
+    <h1>Tablón de anuncios</h1>
+    <p>Haz una pregunta, comparte una noticia o encuentra a los tuyos. ¿Buscas un centro gallego, una casa regional o una peña en tu nueva ciudad, clases de flamenco cerca de ti, ayuda para encontrar a tu familia o gente de tu tierra? Publícalo aquí y los españoles de todo el mundo podrán responderte.</p>
+  </div>
+  <div class="section__body">
+    <div class="nb-layout">
+
+      <div class="card nb-form-card" id="publicar">
+        <h3>Publica en el tablón</h3>
+        <form id="nb-form" class="nb-form" novalidate>
+          <div class="field">
+            <label for="nbName">Tu nombre</label>
+            <input type="text" id="nbName" name="nbName" maxlength="60" autocomplete="name" required>
+          </div>
+          <div class="field">
+            <label for="nbCountry">¿Dónde estás? <span class="hint">(ciudad y país)</span></label>
+            <input type="text" id="nbCountry" name="nbCountry" maxlength="60" placeholder="p. ej. Londres, Reino Unido" required>
+          </div>
+          <div class="field">
+            <label for="nbTopic">¿Qué tipo de mensaje?</label>
+            <select id="nbTopic" name="nbTopic">
+              <option>Pregunta</option>
+              <option>Aviso</option>
+              <option>Evento</option>
+              <option>Busco</option>
+              <option>Historia familiar</option>
+              <option selected>Saludo</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="nbMessage">Tu mensaje</label>
+            <textarea id="nbMessage" name="nbMessage" rows="6" maxlength="3000" required></textarea>
+          </div>
+          <div class="field">
+            <label for="nbEmail">Tu correo electrónico <span class="hint">(opcional, nunca se muestra en el tablón)</span></label>
+            <input type="email" id="nbEmail" name="nbEmail" maxlength="120" autocomplete="email">
+          </div>
+          <div class="nb-hp" aria-hidden="true"><input type="text" name="website" tabindex="-1" autocomplete="off"></div>
+          <button type="submit" class="btn btn--primary">Publicar en el tablón</button>
+          <p id="nb-status" class="nb-status" role="status" aria-live="polite"></p>
+        </form>
+        <div style="margin-top:20px;padding-top:16px;border-top:1px solid var(--line);">
+          <strong style="font-size:0.9rem;">Normas de la casa</strong>
+          <ul class="nb-rules" style="padding-left:18px;margin:8px 0 0;">
+            <li>Sé amable. Si no estás de acuerdo, dilo con educación.</li>
+            <li>Nada de anuncios, spam ni ventas.</li>
+            <li>No publiques datos privados de otras personas, ni tu número de teléfono o tu dirección.</li>
+            <li>Los mensajes aparecen al momento. Retiramos todo lo que incumpla estas normas.</li>
+          </ul>
+          <p class="nb-rules" style="margin:10px 0 0;">Tu nombre, tu ubicación y tu mensaje son públicos. Consulta la <a href="#privacidad">nota de privacidad</a> más abajo. Para denunciar un mensaje, escribe a <a href="mailto:info@oneclickireland.com">info@oneclickireland.com</a>.</p>
+        </div>
+      </div>
+
+      <div class="nb-posts">
+        <a href="#publicar" class="btn btn--primary nb-write-link">Escribe un mensaje</a>
+        <div id="nb-filters" class="nb-filters"></div>
+        <div id="nb-list"><p class="nb-empty">Cargando el tablón...</p></div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section class="section section--tight" id="privacidad">
+  <div class="section__head">
+    <h2 style="font-size:1.4rem;">Privacidad</h2>
+  </div>
+  <div class="section__body nb-privacy">
+    <p><strong>Qué se publica.</strong> Los mensajes del tablón aparecen públicamente en esta web poco después de enviarlos, junto con el nombre y la ubicación que nos indiques. Si nos das tu correo electrónico, nos llega de forma privada y nunca se publica; solo lo usamos para responderte sobre tu mensaje si hace falta.</p>
+    <p><strong>Moderación.</strong> Recibimos un aviso de cada mensaje y retiramos lo que sea spam, ofensivo, ilegal o incumpla las normas de la casa. Si quieres que retiremos un mensaje tuyo, escríbenos a <a href="mailto:info@oneclickireland.com">info@oneclickireland.com</a>.</p>
+    <p><strong>Quién trata tus datos.</strong> Usamos Make.com para procesar los mensajes y publicarlos en la web, y GitHub / GitHub Pages para alojar la web, incluidos los mensajes publicados. OneClick Spain forma parte de la red OneClick, gestionada por OneClick Ireland.</p>
+  </div>
+</section>
+
+
+<footer class="site-footer">
+  <div class="site-footer__inner">
+    <div>
+      <h4>OneClickSpain</h4>
+      <p style="max-width:34ch;color:rgba(251,245,234,0.75);font-size:0.9rem;">Festivals, fiestas, food and flamenco from every corner of Spain — one platform connecting Spanish communities around the world.</p>
+    </div>
+    <div>
+      <h4>Explore</h4>
+      <ul>
+        <li><a href="/regions/index.html">Regions</a></li>
+        <li><a href="/culture/index.html">Culture</a></li>
+        <li><a href="/live/index.html">Live</a></li>
+        <li><a href="/news/index.html">News</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Spain Abroad</h4>
+      <ul>
+        <li><a href="/events/index.html">Events</a></li>
+        <li><a href="/communities/index.html">Communities</a></li>
+        <li><a href="/tablon/index.html">Tablón de anuncios</a></li>
+        <li><a href="/food-drink/index.html">Food &amp; Drink</a></li>
+        <li><a href="/sport/index.html">Sport</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Plan a Visit</h4>
+      <ul>
+        <li><a href="/visit/index.html">Visit Spain</a></li>
+        <li><a href="/retail/index.html">Retail</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="site-footer__bottom container">
+    <p style="margin:0;">© <span id="year"></span> OneClickSpain · <a href="https://one-click-world.com" target="_blank" rel="noopener">Part of OneClick World</a>. Region map data adapted from <a href="https://www.npmjs.com/package/@svg-maps/spain" target="_blank" rel="noopener">@svg-maps/spain</a> (CC BY 4.0), based on the work of MapSVG.</p>
+  </div>
+</footer>
+
+<script src="/js/main.js"></script>
+<script src="/js/noticeboard.js"></script>
+<script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+</body>
+</html>
